@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A practice website for learning SEO fundamentals including sitemaps, robots.txt, and Google Search Console indexing."
+    />
+    <title>SEO Practice Hub - Learn SEO Fundamentals</title>
+    <link rel="canonical" href="https://seopracticehub.example.com" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      /* CSS Reset & Base Styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #2c3e50;
+        --secondary: #3498db;
+        --accent: #e74c3c;
+        --light: #ecf0f1;
+        --dark: #2c3e50;
+        --gray: #7f8c8d;
+        --success: #27ae60;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background-color: #f9f9f9;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header & Navigation */
+      header {
+        background-color: var(--primary);
+        color: white;
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: white;
+        text-decoration: none;
+      }
+
+      .logo span {
+        color: var(--secondary);
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+      }
+
+      nav ul li {
+        margin-left: 1.5rem;
+      }
+
+      nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      nav ul li a:hover {
+        color: var(--secondary);
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        color: white;
+        padding: 5rem 0;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: 2.8rem;
+        margin-bottom: 1rem;
+        line-height: 1.2;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto 2rem;
+        opacity: 0.9;
+      }
+
+      .btn {
+        display: inline-block;
+        background-color: var(--accent);
+        color: white;
+        padding: 0.8rem 1.8rem;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        background-color: #c0392b;
+        transform: translateY(-2px);
+      }
+
+      /* Main Content */
+      section {
+        padding: 4rem 0;
+      }
+
+      section:nth-child(even) {
+        background-color: white;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 3rem;
+        color: var(--primary);
+      }
+
+      .section-title h2 {
+        font-size: 2.2rem;
+        margin-bottom: 0.5rem;
+        position: relative;
+        display: inline-block;
+      }
+
+      .section-title h2:after {
+        content: "";
+        position: absolute;
+        width: 70px;
+        height: 4px;
+        background-color: var(--secondary);
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      /* About Section */
+      .about-content {
+        display: flex;
+        align-items: center;
+        gap: 3rem;
+      }
+
+      .about-text {
+        flex: 1;
+      }
+
+      .about-text h3 {
+        margin-bottom: 1rem;
+        color: var(--primary);
+      }
+
+      .about-image {
+        flex: 1;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .about-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      /* SEO Sections */
+      .seo-sections {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .seo-card {
+        background-color: white;
+        border-radius: 8px;
+        padding: 2rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s;
+      }
+
+      .seo-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .seo-card i {
+        font-size: 2.5rem;
+        color: var(--secondary);
+        margin-bottom: 1rem;
+      }
+
+      .seo-card h3 {
+        margin-bottom: 1rem;
+        color: var(--primary);
+      }
+
+      /* Practice Area */
+      .practice-area {
+        background-color: #f1f8ff;
+        border-radius: 10px;
+        padding: 2rem;
+        margin-top: 2rem;
+      }
+
+      .practice-area h3 {
+        color: var(--primary);
+        margin-bottom: 1.5rem;
+        text-align: center;
+      }
+
+      .code-block {
+        background-color: #2d3a4b;
+        color: #f8f8f2;
+        padding: 1.5rem;
+        border-radius: 5px;
+        font-family: "Courier New", monospace;
+        overflow-x: auto;
+        margin-bottom: 1.5rem;
+      }
+
+      .code-block code {
+        display: block;
+        line-height: 1.5;
+      }
+
+      /* Contact Form */
+      .contact-form {
+        max-width: 600px;
+        margin: 0 auto;
+        background-color: white;
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: var(--primary);
+      }
+
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 0.8rem;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-family: inherit;
+        font-size: 1rem;
+      }
+
+      .form-group textarea {
+        min-height: 150px;
+        resize: vertical;
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--primary);
+        color: white;
+        padding: 3rem 0 1.5rem;
+      }
+
+      .footer-content {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        margin-bottom: 2rem;
+      }
+
+      .footer-column {
+        flex: 1;
+        min-width: 250px;
+        margin-bottom: 1.5rem;
+      }
+
+      .footer-column h3 {
+        font-size: 1.3rem;
+        margin-bottom: 1.2rem;
+        color: var(--secondary);
+      }
+
+      .footer-links {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 0.5rem;
+      }
+
+      .footer-links a {
+        color: #ddd;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-links a:hover {
+        color: var(--secondary);
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: #aaa;
+        font-size: 0.9rem;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 992px) {
+        .about-content {
+          flex-direction: column;
+        }
+
+        .hero h1 {
+          font-size: 2.3rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .mobile-menu-btn {
+          display: block;
+        }
+
+        nav ul {
+          position: fixed;
+          top: 70px;
+          left: 0;
+          width: 100%;
+          background-color: var(--primary);
+          flex-direction: column;
+          align-items: center;
+          padding: 1rem 0;
+          transform: translateY(-100%);
+          opacity: 0;
+          transition: all 0.3s;
+          box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+          z-index: 99;
+        }
+
+        nav ul.show {
+          transform: translateY(0);
+          opacity: 1;
+        }
+
+        nav ul li {
+          margin: 0.8rem 0;
+        }
+
+        .hero {
+          padding: 3rem 0;
+        }
+
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .section-title h2 {
+          font-size: 1.8rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero h1 {
+          font-size: 1.7rem;
+        }
+
+        .section-title h2 {
+          font-size: 1.6rem;
+        }
+
+        .seo-card {
+          padding: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container header-container">
+        <a href="#" class="logo">SEO<span>Practice</span>Hub</a>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <nav>
+          <ul id="mainNav">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#sitemap">Sitemap</a></li>
+            <li><a href="#robots">Robots.txt</a></li>
+            <li><a href="#gsc">GSC</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container">
+        <h1>SEO Practice Hub</h1>
+        <p>
+          Master SEO fundamentals with this hands-on practice website. Perfect
+          for learning sitemaps, robots.txt, Google Search Console indexing, and
+          other essential SEO techniques.
+        </p>
+        <a href="#about" class="btn">Start Learning</a>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <div class="container">
+        <div class="section-title">
+          <h2>About This Practice Website</h2>
+          <p>
+            This website is designed specifically for SEO learning and practice
+          </p>
+        </div>
+
+        <div class="about-content">
+          <div class="about-text">
+            <h3>Perfect for SEO Beginners & Intermediate Learners</h3>
+            <p>
+              This responsive, well-structured single-page website contains all
+              the elements you need to practice essential SEO techniques. It's
+              built with semantic HTML5, proper meta tags, and a clean structure
+              that follows SEO best practices.
+            </p>
+            <p>
+              Use this website to practice creating XML sitemaps, robots.txt
+              files, submitting to Google Search Console, optimizing meta tags,
+              and understanding on-page SEO elements.
+            </p>
+            <p>
+              The site includes multiple sections, internal links, and
+              structured content that you can analyze and optimize as part of
+              your SEO learning journey.
+            </p>
+          </div>
+          <div class="about-image">
+            <img
+              src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+              alt="SEO practice and learning"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sitemap Section -->
+    <section id="sitemap">
+      <div class="container">
+        <div class="section-title">
+          <h2>Sitemap Practice</h2>
+          <p>Learn how to create and structure XML sitemaps</p>
+        </div>
+
+        <div class="seo-sections">
+          <div class="seo-card">
+            <i class="fas fa-sitemap"></i>
+            <h3>What is a Sitemap?</h3>
+            <p>
+              A sitemap is a file that lists all the pages on your website,
+              helping search engines discover and index your content. XML
+              sitemaps are the standard format for search engines.
+            </p>
+          </div>
+
+          <div class="seo-card">
+            <i class="fas fa-code"></i>
+            <h3>Sitemap Structure</h3>
+            <p>
+              XML sitemaps follow a specific format with URL entries, last
+              modification dates, change frequencies, and priority values. They
+              should be placed in the root directory of your website.
+            </p>
+          </div>
+
+          <div class="seo-card">
+            <i class="fas fa-search"></i>
+            <h3>Submit to Search Engines</h3>
+            <p>
+              Once created, submit your sitemap to Google Search Console and
+              Bing Webmaster Tools to ensure search engines can efficiently
+              crawl and index your site.
+            </p>
+          </div>
+        </div>
+
+        <div class="practice-area">
+          <h3>Practice: Create Your Sitemap</h3>
+          <p>
+            For this website, you should create an XML sitemap that includes:
+          </p>
+          <ul style="margin: 1rem 0 1.5rem 2rem">
+            <li>
+              All sections of this single-page website (Home, About, Sitemap,
+              Robots.txt, GSC, Contact)
+            </li>
+            <li>Proper URL formatting with the correct domain</li>
+            <li>Last modification date (use today's date)</li>
+            <li>
+              Change frequency (weekly for dynamic content, monthly for static)
+            </li>
+            <li>
+              Priority values (1.0 for homepage, 0.8 for important sections)
+            </li>
+          </ul>
+
+          <div class="code-block">
+            <code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;</code>
+            <code
+              >&lt;urlset
+              xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;</code
+            >
+            <code> &lt;url&gt;</code>
+            <code>
+              &lt;loc&gt;https://seopracticehub.example.com/&lt;/loc&gt;</code
+            >
+            <code> &lt;lastmod&gt;2023-10-15&lt;/lastmod&gt;</code>
+            <code> &lt;changefreq&gt;weekly&lt;/changefreq&gt;</code>
+            <code> &lt;priority&gt;1.0&lt;/priority&gt;</code>
+            <code> &lt;/url&gt;</code>
+            <code> &lt;!-- Add more URL entries for each section --&gt;</code>
+            <code>&lt;/urlset&gt;</code>
+          </div>
+
+          <p style="margin-top: 1rem">
+            <strong>Practice Task:</strong> Create a file named
+            <code>sitemap.xml</code> with the complete sitemap for this website
+            and place it in your website's root directory.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Robots.txt Section -->
+    <section id="robots">
+      <div class="container">
+        <div class="section-title">
+          <h2>Robots.txt Practice</h2>
+          <p>Control how search engines crawl your website</p>
+        </div>
+
+        <div class="seo-sections">
+          <div class="seo-card">
+            <i class="fas fa-robot"></i>
+            <h3>What is Robots.txt?</h3>
+            <p>
+              The robots.txt file tells search engine crawlers which pages or
+              files they can or cannot request from your site. It's placed in
+              the root directory of your website.
+            </p>
+          </div>
+
+          <div class="seo-card">
+            <i class="fas fa-ban"></i>
+            <h3>Disallow Directives</h3>
+            <p>
+              Use the Disallow directive to prevent crawlers from accessing
+              specific directories or files. This is useful for keeping private
+              or administrative sections out of search results.
+            </p>
+          </div>
+
+          <div class="seo-card">
+            <i class="fas fa-map-signs"></i>
+            <h3>Sitemap Reference</h3>
+            <p>
+              Your robots.txt file should include a reference to your sitemap
+              location so crawlers can easily find it and understand your site
+              structure.
+            </p>
+          </div>
+        </div>
+
+        <div class="practice-area">
+          <h3>Practice: Create Your Robots.txt File</h3>
+          <p>For this practice website, create a robots.txt file that:</p>
+          <ul style="margin: 1rem 0 1.5rem 2rem">
+            <li>Allows all user-agents to crawl the site</li>
+            <li>References the sitemap you created</li>
+            <li>
+              Disallows crawling of any admin or private directories (if they
+              existed)
+            </li>
+          </ul>
+
+          <div class="code-block">
+            <code>User-agent: *</code>
+            <code>Allow: /</code>
+            <code>Disallow: /admin/</code>
+            <code>Disallow: /private/</code>
+            <code>Disallow: /tmp/</code>
+            <code></code>
+            <code>Sitemap: https://seopracticehub.example.com/sitemap.xml</code>
+          </div>
+
+          <p style="margin-top: 1rem">
+            <strong>Practice Task:</strong> Create a file named
+            <code>robots.txt</code> with the appropriate directives for this
+            website and place it in your website's root directory.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GSC Section -->
+    <section id="gsc">
+      <div class="container">
+        <div class="section-title">
+          <h2>Google Search Console Practice</h2>
+          <p>Learn to verify and monitor your website in GSC</p>
+        </div>
+
+        <div class="seo-sections">
+          <div class="seo-card">
+            <i class="fab fa-google"></i>
+            <h3>Website Verification</h3>
+            <p>
+              Google Search Console requires you to verify ownership of your
+              website. This can be done via HTML file upload, DNS record, or
+              meta tag.
+            </p>
+          </div>
+
+          <div class="seo-card">
+            <i class="fas fa-chart-line"></i>
+            <h3>Performance Monitoring</h3>
+            <p>
+              Once verified, GSC shows how your site performs in Google Search:
+              impressions, clicks, average position, and click-through rates.
+            </p>
+          </div>
+
+          <div class="seo-card">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h3>Issue Identification</h3>
+            <p>
+              GSC alerts you to indexing issues, mobile usability problems,
+              security issues, and other factors that might affect your search
+              visibility.
+            </p>
+          </div>
+        </div>
+
+        <div class="practice-area">
+          <h3>Practice: Simulate GSC Setup</h3>
+          <p>
+            For this practice website, you can simulate the GSC setup process:
+          </p>
+          <ol style="margin: 1rem 0 1.5rem 2rem">
+            <li>Sign up for Google Search Console (use your Google account)</li>
+            <li>Add a new property (this website's URL)</li>
+            <li>Choose the HTML tag verification method</li>
+            <li>
+              Add the provided meta tag to your website's &lt;head&gt; section
+            </li>
+            <li>Verify ownership</li>
+            <li>Submit your sitemap.xml URL</li>
+            <li>Request indexing of your homepage</li>
+          </ol>
+
+          <div class="code-block">
+            <code
+              >&lt;!-- Google Search Console Verification Tag Example
+              --&gt;</code
+            >
+            <code
+              >&lt;meta name="google-site-verification" content="abc123xyz456"
+              /&gt;</code
+            >
+          </div>
+
+          <p style="margin-top: 1rem">
+            <strong>Practice Task:</strong> Simulate adding the verification
+            meta tag to this website's HTML, then practice submitting your
+            sitemap and requesting indexing in GSC.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-title">
+          <h2>Contact & Further Learning</h2>
+          <p>Get in touch or find additional SEO resources</p>
+        </div>
+
+        <div class="contact-form">
+          <h3
+            style="
+              text-align: center;
+              margin-bottom: 2rem;
+              color: var(--primary);
+            "
+          >
+            Practice Contact Form
+          </h3>
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+
+            <div class="form-group">
+              <label for="topic">SEO Topic of Interest</label>
+              <input
+                type="text"
+                id="topic"
+                name="topic"
+                placeholder="e.g., sitemaps, robots.txt, GSC, etc."
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Your Message or Question</label>
+              <textarea id="message" name="message" required></textarea>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%">
+              Send Message
+            </button>
+          </form>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem">
+          <h3>Additional SEO Resources</h3>
+          <p
+            style="
+              margin-top: 1rem;
+              max-width: 800px;
+              margin-left: auto;
+              margin-right: auto;
+            "
+          >
+            Continue your SEO learning journey with these resources: Google's
+            Search Central documentation, Moz Beginner's Guide to SEO, SEMrush
+            Academy, Ahrefs SEO Blog, and Search Engine Journal.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>SEO Practice Hub</h3>
+            <p>
+              A hands-on website designed specifically for learning and
+              practicing SEO fundamentals.
+            </p>
+          </div>
+
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#sitemap">Sitemap Practice</a></li>
+              <li><a href="#robots">Robots.txt Practice</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>SEO Resources</h3>
+            <ul class="footer-links">
+              <li><a href="#gsc">Google Search Console</a></li>
+              <li><a href="#contact">Contact & Learning</a></li>
+              <li><a href="#" onclick="return false;">Sample Page 1</a></li>
+              <li><a href="#" onclick="return false;">Sample Page 2</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="copyright">
+          <p>
+            &copy; 2023 SEO Practice Hub. This is a practice website for
+            learning SEO. All rights reserved.
+          </p>
+          <p style="margin-top: 0.5rem">
+            Practice creating sitemaps, robots.txt, and GSC indexing with this
+            site.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile menu toggle
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mainNav = document.getElementById("mainNav");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        mainNav.classList.toggle("show");
+      });
+
+      // Close mobile menu when clicking a link
+      const navLinks = document.querySelectorAll("nav a");
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          mainNav.classList.remove("show");
+        });
+      });
+
+      // Form submission
+      const contactForm = document.getElementById("contactForm");
+      contactForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        alert(
+          "Thank you for your message! This is a practice form, so no actual data was sent.",
+        );
+        contactForm.reset();
+      });
+
+      // Smooth scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+
+          const targetId = this.getAttribute("href");
+          if (targetId === "#") return;
+
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
